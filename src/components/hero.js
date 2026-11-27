@@ -1,138 +1,76 @@
-import { Section, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import Link from "next/link";
 
-/**
- * @typedef {Object} LatestPost
- * @property {string} id
- * @property {string} title
- * @property {string} author
- * @property {string} date
- * @property {string} excerpt
- * @property {string} secondaryExcerpt
- * @property {string} image
- * @property {string} ctaText
- * @property {string} slug
- */
+export default function Hero({
+  image,
+  bgColor = "bg-transparent",
+  textColor = "text-white",
+  headline = [],
+  headlineLines = [],
+  title = "",
+  description = "",
+  buttonText = "Subscribe",
+  buttonHref,
+}) {
+  const lines = headline && headline.length > 0 ? headline : headlineLines;
 
-export default async function LatestSection({ data }) {
   return (
-    <section className="w-full px-4 sm:px-6 lg:px-12 my-8 md:my-14 lg:my-20">
-      {/* grid wrapper */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* latest-left column */}
-        <article id={data.id} className="flex flex-col lg:col-span-7">
-          <h2 className="text-lg md:text-2xl lg:text-2xl font-bold text-[#000000] mb-4">
-            Latest
-          </h2>
+    <section
+      className={`relative w-full min-h-[360px] md:min-h-[460px] lg:min-h-[580px] flex items-center overflow-hidden ${bgColor}`}
+    >
+      {image && (
+        <div className="hero-img absolute inset-0 -z-0">
+          <img
+            className="w-full h-full object-cover"
+            src={image}
+            alt={typeof title === "string" && title ? title : "Hero background"}
+          />
+          <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/40 to-transparent" />
+        </div>
+      )}
 
+      <div
+        className={`hero-text relative z-10 flex flex-col justify-center px-4 sm:px-6 lg:px-12 py-8 md:py-12 lg:py-16 gap-3 md:gap-6 lg:gap-8 ${textColor}`}
+      >
+        {lines && lines.length > 0 ? (
+          <strong className="max-w-3xl text-left text-2xl md:text-5xl lg:text-6xl font-bold leading-tight">
+            {lines.map((line, idx) => (
+              <span key={idx} className="block">
+                {line}
+              </span>
+            ))}
+          </strong>
+        ) : title ? (
+          <strong className="max-w-3xl text-left text-2xl md:text-5xl lg:text-6xl font-bold leading-tight">
+            {title}
+          </strong>
+        ) : null}
+
+        {description && (
+          <p className="text-xs md:text-base lg:text-lg max-w-2/3 md:max-w-lg line-clamp-3 md:line-clamp-none lg:max-w-2xl">
+            {description}
+          </p>
+        )}
+
+        {buttonText && (
           <div>
-            {/* latest-image */}
-            <div className="mb-4 overflow-hidden rounded-lg">
-              <img
-                className="w-full h-auto rounded-lg object-cover"
-                src={data.image}
-                alt={data.title}
-              />
-            </div>
-            {/* latest-metadata */}
-            <div className="text-sm text-gray-600 mb-2">
-              By <span className="text-[#FF6666]">{data.author}</span>
-              <span className="mx-2">|</span>
-              <span>{data.date}</span>
-            </div>
-            {/* latest-title */}
-            <div className="mb-2">
-              <h2 className="font-bold text-lg md:text-2xl lg:text-2xl">
-                {data.title}
-              </h2>
-            </div>
-            {/* latest-text */}
-            <div className="mb-4 md:mb-6">
-              <p className="leading-relaxed text-sm md:text-xl lg:text-2xl line-clamp-4 md:line-clamp-none">
-                {data.excerpt}
-              </p>
-            </div>
-            {/* read-more */}
-            <div>
+            {buttonHref ? (
               <Link
-                href={data.slug}
-                className="flex items-center gap-1 w-fit px-4 py-2 md:px-12 md:py-3 rounded-md md:rounded-lg bg-[#ff595f] text-white font-semibold text-sm md:text-xl cursor-pointer hover:bg-[#f04450] transition-colors"
+                href={buttonHref}
+                className="flex items-center gap-1 w-fit px-3 py-1.5 md:px-4 md:py-2 lg:px-6 lg:py-3 rounded-md bg-primary text-white font-semibold text-xs md:text-base lg:text-xl cursor-pointer hover:bg-primary-hover transition-colors"
               >
-                Read More
+                {buttonText} <Send className="w-3 h-3 md:w-5 md:h-5" />
               </Link>
-            </div>
+            ) : (
+              <button
+                type="submit"
+                className="flex items-center gap-1 w-fit px-3 py-1.5 md:px-4 md:py-2 lg:px-6 lg:py-3 rounded-md border border-none bg-primary text-white font-semibold text-xs md:text-base lg:text-xl cursor-pointer hover:bg-primary-hover transition-colors"
+              >
+                {buttonText} <Send className="w-3 h-3 md:w-5 md:h-5" />
+              </button>
+            )}
           </div>
-        </article>
-
-        {/* latest-right column */}
-        <article className="lg:col-span-5 flex-col hidden lg:flex">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-lg md:text-2xl lg:text-2xl font-bold text-[#000000]">
-              Trending Blog
-            </h2>
-            <Link
-              href={"/blog"}
-              className="font-semibold text-sm hover:text-[#FF5959]"
-            >
-              See All
-            </Link>
-          </div>
-
-          {/* trending-blogs */}
-          <div>
-            <div className="group mb-6 px-4 py-6 hover:bg-[#FF5959] hover:text-white rounded-lg transition-colors">
-              <div className="text-sm text-gray-600 mb-2 group-hover:text-white">
-                By <span className="text-[#FF6666] group-hover:text-white">{data.author}</span>
-                <span className="mx-2">|</span>
-                <span className="group-hover:text-white">{data.date}</span>
-              </div>
-              <div>
-                <h2 className="font-bold text-lg md:text-2xl lg:text-2xl">
-                  {data.title}
-                </h2>
-              </div>
-            </div>
-
-            <div className="group mb-6 px-4 py-6 hover:bg-[#FF5959] hover:text-white rounded-lg transition-colors">
-              <div className="text-sm text-gray-600 mb-2 group-hover:text-white">
-                By <span className="text-[#FF6666] group-hover:text-white">{data.author}</span>
-                <span className="mx-2">|</span>
-                <span className="group-hover:text-white">{data.date}</span>
-              </div>
-              <div>
-                <h2 className="font-bold text-lg md:text-2xl lg:text-2xl">
-                  {data.title}
-                </h2>
-              </div>
-            </div>
-
-            <div className="group mb-6 px-4 py-6 hover:bg-[#FF5959] hover:text-white rounded-lg transition-colors">
-              <div className="text-sm text-gray-600 mb-2 group-hover:text-white">
-                By <span className="text-[#FF6666] group-hover:text-white">{data.author}</span>
-                <span className="mx-2">|</span>
-                <span className="group-hover:text-white">{data.date}</span>
-              </div>
-              <div>
-                <h2 className="font-bold text-lg md:text-2xl lg:text-2xl">
-                  {data.title}
-                </h2>
-              </div>
-            </div>
-
-            <div className="group mb-6 px-4 py-6 hover:bg-[#FF5959] hover:text-white rounded-lg transition-colors">
-              <div className="text-sm text-gray-600 mb-2 group-hover:text-white">
-                By <span className="text-[#FF6666] group-hover:text-white">{data.author}</span>
-                <span className="mx-2">|</span>
-                <span className="group-hover:text-white">{data.date}</span>
-              </div>
-              <div>
-                <h2 className="font-bold text-lg md:text-2xl lg:text-2xl">
-                  {data.title}
-                </h2>
-              </div>
-            </div>
-          </div>
-        </article>
+        )}
       </div>
     </section>
   );

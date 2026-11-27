@@ -22,7 +22,7 @@
 },
 "hero": {
 "id": "hero-main",
-"headlineLines": [
+"headline": [
 "Your Journey",
 "Your Car",
 "Your Way"

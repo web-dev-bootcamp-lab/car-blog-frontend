@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { Section, Send } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -56,7 +55,7 @@ export default function Carousel({ data }) {
       onMouseLeave={() => setIsHovering(false)}
       onTouchStart={() => setIsHovering(true)}
       onTouchEnd={() => setIsHovering(false)}
-      className="flex overflow-x-auto gap-4 md:gap-6 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-x-visible py-1 scrollbar-hide"
+      className="font-jakarta flex overflow-x-auto gap-4 md:gap-6 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-x-visible py-1 scrollbar-hide"
     >
       {data?.map((item) => (
         <div

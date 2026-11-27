@@ -1,4 +1,3 @@
-import { Section, Send } from "lucide-react";
 import Link from "next/link";
 
 /**
@@ -34,7 +33,7 @@ export default async function CategorySection({ data }) {
         {data.map((item) => (
           <div
             key={item.id}
-            className="flex flex-col h-full min-w-0 p-4 bg-[#F4F0F8] rounded-lg group items-center text-center"
+            className="flex flex-col h-full min-w-0 p-4 bg-card-light rounded-lg group items-center text-center"
           >
             {/* post-image */}
             <Link

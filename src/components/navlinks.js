@@ -25,7 +25,7 @@ export function Navbar() {
       <div className="flex items-center justify-between h-full lg:px-5 lg:py-4">
         {/* Car Blog */}
         <Link href="/" className="flex items-center gap-4">
-          <div className="h-8 w-8 sm:h-8 sm:w-8 lg:h-12 lg:w-12 rounded-full bg-[#FFD6D6] shrink-0"></div>
+          <div className="h-8 w-8 sm:h-8 sm:w-8 lg:h-12 lg:w-12 rounded-full bg-primary-light shrink-0"></div>
           <span className="text-base lg:text-xl font-bold tracking-tight">
             Car Blog
           </span>
@@ -37,8 +37,8 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`hover:text-[#ff595f] transition-colors duration-200 ${
-                isActive(link.href) ? "text-[#ff595f]" : ""
+              className={`hover:text-primary transition-colors duration-200 ${
+                isActive(link.href) ? "text-primary" : ""
               }`}
             >
               {link.name}
@@ -46,8 +46,8 @@ export function Navbar() {
           ))}
           <Link
             href="/subscribe"
-            className={`sm:h-7 lg:h-12 sm:px-4 sm:py-1 lg:px-8 lg:py-3 rounded-md bg-white text-[#232536] hover:text-[#ff595f] transition-colors duration-200 flex items-center justify-center ${
-              isActive("/subscribe") ? "text-[#ff595f]" : ""
+            className={`sm:h-7 lg:h-12 sm:px-4 sm:py-1 lg:px-8 lg:py-3 rounded-md bg-white text-dark hover:text-primary transition-colors duration-200 flex items-center justify-center ${
+              isActive("/subscribe") ? "text-primary" : ""
             }`}
           >
             Subscribe
@@ -90,7 +90,7 @@ export function Navbar() {
             >
               {/* Blur Backdrop */}
               <div
-                className="absolute inset-0 bg-[#181818]/70 backdrop-blur-xl"
+                className="absolute inset-0 bg-dark-overlay/70 backdrop-blur-xl"
                 onClick={closeMenu}
               />
 
@@ -109,8 +109,8 @@ export function Navbar() {
                     onClick={closeMenu}
                     className={`text-2xl font-medium uppercase tracking-wide transition-colors ${
                       isActive(link.href)
-                        ? "text-[#ff595f]"
-                        : "hover:text-[#ff595f]"
+                        ? "text-primary"
+                        : "hover:text-primary"
                     }`}
                   >
                     {link.name}
@@ -120,7 +120,7 @@ export function Navbar() {
                 <Link
                   href="/subscribe"
                   onClick={closeMenu}
-                  className="mt-4 px-8 py-3 rounded-md bg-[#ff595f] text-white font-semibold text-lg hover:bg-[#f04450] transition-colors"
+                  className="mt-4 px-8 py-3 rounded-md bg-primary text-white font-semibold text-lg hover:bg-primary-hover transition-colors"
                 >
                   Subscribe
                 </Link>
