@@ -16,10 +16,10 @@ export default function Hero({
 
   return (
     <section
-      className={`relative w-full min-h-[360px] md:min-h-[460px] lg:min-h-[580px] flex items-center overflow-hidden ${bgColor}`}
+      className={`relative w-full min-h-90 md:min-h-115 lg:min-h-145 flex items-center overflow-hidden ${bgColor}`}
     >
       {image && (
-        <div className="hero-img absolute inset-0 -z-0">
+        <div className="hero-img absolute inset-0 z-0">
           <img
             className="w-full h-full object-cover"
             src={image}

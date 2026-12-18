@@ -76,7 +76,7 @@ export default async function LatestSection({
                 href={item.slug}
                 className={`group block p-4 rounded-lg transition-colors ${
                   item.isHighlighted
-                    ? "bg-[#F4F0F8] hover:bg-primary hover:text-white"
+                    ? "bg-card-light hover:bg-primary hover:text-white"
                     : "hover:bg-primary hover:text-white"
                 }`}
               >
