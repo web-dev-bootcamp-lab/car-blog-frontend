@@ -1,7 +1,7 @@
 import { Poppins, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "../components/navlinks";
-import { Footer } from "../components/footer";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -28,9 +28,7 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full border-0 flex flex-col font-sans">
         <Navbar />
-        <main className="flex-1 max-w-full mx-auto w-full">
-          {children}
-        </main>
+        <main className="flex-1 max-w-full mx-auto w-full">{children}</main>
         <Footer />
       </body>
     </html>

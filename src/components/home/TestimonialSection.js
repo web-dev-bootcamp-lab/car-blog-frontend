@@ -38,8 +38,18 @@ export default function TestimonialSection({ data }) {
   };
 
   const navArrows = [
-    { onClick: previousTestimonial, icon: MoveLeft },
-    { onClick: nextTestimonial, icon: MoveRight },
+    {
+      id: "prev",
+      label: "Previous Testimonial",
+      onClick: previousTestimonial,
+      icon: MoveLeft,
+    },
+    {
+      id: "next",
+      label: "Next Testimonial",
+      onClick: nextTestimonial,
+      icon: MoveRight,
+    },
   ];
 
   if (!items.length || !currentItem) return null;
@@ -92,12 +102,12 @@ export default function TestimonialSection({ data }) {
 
                 {/* nav-arrows */}
                 <div className="flex items-center gap-4">
-                  {navArrows.map(({ onClick, icon: Icon }) => (
+                  {navArrows.map(({ id, label, onClick, icon: Icon }) => (
                     <button
-                    key={onClick}
+                      key={id}
                       type="button"
                       onClick={onClick}
-                      aria-label="Previous testimonial"
+                      aria-label={label}
                       className="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center bg-white group hover:bg-[#FF5959] hover:scale-110 transition-all duration-300 cursor-pointer"
                     >
                       <Icon className="w-5 h-5 text-dark group-hover:text-white" />

@@ -1,4 +1,4 @@
-import Carousel from "./Carousel";
+import Carousel from "@/components/Carousel";
 import Link from "next/link";
 
 export default async function NewTechSection({ data }) {

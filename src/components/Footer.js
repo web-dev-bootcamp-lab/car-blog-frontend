@@ -17,12 +17,11 @@ const socialIcons = {
 };
 
 export function Footer({ siteMetadata }) {
-  const navlikns = [
+  const navLinks = [
     { name: "Home", path: "/" },
     { name: "Blog", path: "/blog" },
     { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" },
-    { name: "Privacy", path: "/privacy" },
   ];
 
   const footerMetadata = blogData.siteMetadata.footer;
@@ -39,7 +38,7 @@ export function Footer({ siteMetadata }) {
         </Link>
 
         <nav className="flex flex-wrap justify-center items-center gap-4 md:gap-6 text-sm md:text-base lg:text-lg font-medium">
-          {navlikns.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.path}
               href={link.path}
