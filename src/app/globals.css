@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-poppins: var(--font-poppins), sans-serif;
+  --font-jakarta: var(--font-plus-jakarta), sans-serif;
+
+  /* primary */
+  --color-primary: #ff595f;
+  --color-primary-hover: #f04450;
+  --color-primary-light: #ffd6d6;
+
+  /* Header, footer, testimonials */
+  --color-dark: #232536;
+  --color-dark-secondary: #2a2b39;
+  --color-dark-overlay: #181818;
+
+  /* light */
+  --color-card-light: #f4f0f8;
+
+  /* text */
+  --color-text-dark: #2b2c34;
+  --color-text-muted: #6d6e76;
+}
